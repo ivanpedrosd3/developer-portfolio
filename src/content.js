@@ -46,7 +46,7 @@ export const copy = {
     aboutTitle:'Engineering for maintainability', aboutText:'I’m Ivan Pedro, a Full Stack Developer and IT Coordinator working professionally since February 2024. My background spans development, system integration, production deployments and troubleshooting. I care about understandable code, safe data handling and reproducible delivery.',
     educationLabel:'Education', education:'Systems Analysis and Development · UniCesumar', educationNote:'Coursework completed',
     experienceLabel:'Professional experience', experience:'Since February 2024',
-    skillsTitle:'Technical focus', skills:[['Backend','Node.js · JavaScript · REST APIs · RabbitMQ'],['Frontend & mobile','React · Flutter · Dart · Android'],['Data','MySQL · MongoDB'],['Infrastructure','Docker · Linux · VPS · PM2'],['Integrations','WhatsApp Cloud API · Pix · Webhooks'],['Computer vision','YOLO · OCR']],
+    skillsTitle:'Technical focus', skills:[['Backend','Node.js · JavaScript · REST APIs · RabbitMQ'],['Frontend & mobile','React · Flutter · Dart · Android · iOS'],['Data','MySQL · MongoDB'],['Infrastructure','Docker · Linux · VPS · PM2'],['Integrations','WhatsApp Cloud API · Pix · Webhooks'],['Computer vision','YOLO · OCR']],
     contactTitle:'Have a project in mind?', contactText:'Tell me about your requirements. I’m open to freelance engagements and technical partnerships with software houses in Brazil and internationally.',
     linkedin:'Message me on LinkedIn', github:'Explore my GitHub', footer:'Original portfolio · Demonstrations use fictional data.'
   },
@@ -80,7 +80,7 @@ export const copy = {
     aboutTitle:'Engenharia com foco em manutenção', aboutText:'Sou Ivan Pedro, Desenvolvedor Full Stack e Coordenador de TI, com atuação profissional desde fevereiro de 2024. Minha experiência abrange desenvolvimento, integração de sistemas, implantação em produção e resolução de problemas. Valorizo código compreensível, tratamento seguro de dados e entregas reproduzíveis.',
     educationLabel:'Formação', education:'Análise e Desenvolvimento de Sistemas · UniCesumar', educationNote:'Disciplinas concluídas',
     experienceLabel:'Experiência profissional', experience:'Desde fevereiro de 2024',
-    skillsTitle:'Competências técnicas', skills:[['Backend','Node.js · JavaScript · REST APIs · RabbitMQ'],['Frontend e mobile','React · Flutter · Dart · Android'],['Dados','MySQL · MongoDB'],['Infraestrutura','Docker · Linux · VPS · PM2'],['Integrações','WhatsApp Cloud API · Pix · Webhooks'],['Visão computacional','YOLO · OCR']],
+    skillsTitle:'Competências técnicas', skills:[['Backend','Node.js · JavaScript · REST APIs · RabbitMQ'],['Frontend e mobile','React · Flutter · Dart · Android · iOS'],['Dados','MySQL · MongoDB'],['Infraestrutura','Docker · Linux · VPS · PM2'],['Integrações','WhatsApp Cloud API · Pix · Webhooks'],['Visão computacional','YOLO · OCR']],
     contactTitle:'Tem um projeto em mente?', contactText:'Conte-me sobre seus requisitos. Estou disponível para projetos freelance e parcerias técnicas com software houses no Brasil e no exterior.',
     linkedin:'Falar comigo no LinkedIn', github:'Conhecer meu GitHub', footer:'Portfólio autoral · Demonstrações utilizam dados fictícios.'
   }
