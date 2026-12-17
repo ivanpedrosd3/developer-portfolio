@@ -27,11 +27,10 @@
 .theme-toggle[hidden]{display:none}
 .theme-toggle:hover{background:#e4ece3}
 .theme-toggle:focus-visible{outline:3px solid #b85d00;outline-offset:4px}
-.theme-icon{display:block;position:relative;width:20px;height:20px;border:2px solid currentColor;border-radius:50%}
-.theme-icon::after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;top:-5px;right:-6px;background:var(--paper)}
-.theme-toggle:hover .theme-icon::after{background:#e4ece3}
-.theme-toggle[aria-pressed="true"] .theme-icon{width:12px;height:12px;box-shadow:0 -9px 0 -4px currentColor,0 9px 0 -4px currentColor,9px 0 0 -4px currentColor,-9px 0 0 -4px currentColor,6px 6px 0 -4px currentColor,-6px -6px 0 -4px currentColor,6px -6px 0 -4px currentColor,-6px 6px 0 -4px currentColor}
-.theme-toggle[aria-pressed="true"] .theme-icon::after{display:none}
+.theme-icon{display:block;width:24px;height:24px}
+.theme-icon svg{display:block;width:100%;height:100%}
+.theme-icon .theme-sun,.theme-toggle[aria-pressed="true"] .theme-moon{display:none}
+.theme-toggle[aria-pressed="true"] .theme-sun{display:block}
 @media(max-width:850px){.header-inner{gap:.7rem;padding-block:.8rem}.header-inner nav{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:.4rem}}
 
 /* Theme-aware palette. The original light appearance remains the fallback. */
@@ -47,7 +46,7 @@
   .lang-switch a{color:light-dark(#304c45,#c9ded4)}
   .lang-switch a[aria-current]{background:light-dark(#dcebe0,#34594a);color:light-dark(#174d3d,#e5f5ed)}
   .button.primary{color:var(--button-text)}
-  .button.secondary:hover,.theme-toggle:hover,.theme-toggle:hover .theme-icon::after{background:var(--theme-hover)}
+  .button.secondary:hover,.theme-toggle:hover{background:var(--theme-hover)}
   .availability-dot{background:light-dark(#26805a,#8cdbb5);box-shadow:0 0 0 4px light-dark(#d8ebdb,#284a3d)}
   .project-card{border-color:light-dark(#d9ded5,#344a43)}
   .project-art{background:light-dark(#e5eee7,#203830);color:light-dark(#234c42,#d6eae1)}

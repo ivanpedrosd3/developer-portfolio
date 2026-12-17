@@ -32,6 +32,9 @@ try{
    const icon=await page.locator('.theme-icon').boundingBox();
    assert.ok(box&&box.width>=44&&box.height>=44,'Theme toggle is visible and touch-sized');
    assert.ok(icon&&icon.width>=12&&icon.height>=12,'Theme icon is visible');
+   const dark=await toggle.getAttribute('aria-pressed')==='true';
+   assert.equal(await page.locator('.theme-moon').isVisible(),!dark,'Moon indicates dark mode action');
+   assert.equal(await page.locator('.theme-sun').isVisible(),dark,'Sun indicates light mode action');
    const langs=await page.locator('.lang-switch').boundingBox();
    assert.ok(langs&&Math.abs(langs.y+langs.height/2-box.y-box.height/2)<1,'Theme toggle aligns with language switch');
   };
