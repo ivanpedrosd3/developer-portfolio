@@ -17,6 +17,8 @@ try{
   assert.equal(await page.locator('h1').count(),1);
   assert.equal(await page.locator('.project-card').count(),4);
   assert.deepEqual(await page.locator('.project-link').evaluateAll(elements=>elements.map(e=>e.href)),[links.whatsapp,links.pix,links.admin,links.lpr]);
+  assert.equal(await page.locator('.demo-link').count(),1);
+  assert.equal(await page.locator('.demo-link').getAttribute('href'),links.lprDemo);
   await page.evaluate(axeSource);
   const check=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
   console.log('AXE '+lang+' '+JSON.stringify({violations:check.violations.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)})),incomplete:check.incomplete.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)})),passes:check.passes.length}));

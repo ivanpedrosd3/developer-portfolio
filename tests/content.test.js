@@ -5,13 +5,13 @@ import {base,site,copy,links,languages} from '../src/content.js';
 test('both languages cover the same published projects and contact channels',()=>{
  assert.deepEqual(languages,['en','pt']);assert.equal(copy.en.projects.length,4);
  for(const lang of languages){
- const c=copy[lang];assert.deepEqual(c.projects.map(p=>p.key),['whatsapp','pix','admin','lpr']);assert.deepEqual(c.projects.map(p=>p.url),[links.whatsapp,links.pix,links.admin,links.lpr]);assert.equal(c.services.length,4);assert.equal(c.nav.length,4);assert.equal(c.skills.length,6);assert.ok(c.skills.some(([,technologies])=>technologies.includes("Android · iOS")));
+ const c=copy[lang];assert.deepEqual(c.projects.map(p=>p.key),['whatsapp','pix','admin','lpr']);assert.deepEqual(c.projects.map(p=>p.url),[links.whatsapp,links.pix,links.admin,links.lpr]);assert.equal(c.projects.find(p=>p.key==='lpr').demoUrl,links.lprDemo);assert.equal(c.services.length,4);assert.equal(c.nav.length,4);assert.equal(c.skills.length,6);assert.ok(c.skills.some(([,technologies])=>technologies.includes("Android · iOS")));
  for(const p of c.projects){assert.ok(p.description.length>50);assert.ok(p.proof.length>10);}
  }
  assert.equal(copy.en.otherHref,base+'pt/');assert.equal(copy.pt.otherHref,base);
 });
 test('all destinations are explicit trusted HTTPS public links',()=>{
- for(const uri of Object.values(links)){const url=new URL(uri);assert.equal(url.protocol,'https:');assert.ok(['github.com','www.linkedin.com'].includes(url.hostname));}
+ for(const uri of Object.values(links)){const url=new URL(uri);assert.equal(url.protocol,'https:');assert.ok(['github.com','www.linkedin.com','ivanpedrosd3.github.io'].includes(url.hostname));}
 });
 test('two complete static documents include localized SEO, anchors and project links',()=>{
  for(const lang of languages){
