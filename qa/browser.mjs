@@ -27,6 +27,15 @@ try{
   assert.equal(await page.locator('.lpr-result strong').textContent(),'RIO2A19');
   const toggle=page.locator('.theme-toggle');
   await toggle.waitFor({state:'visible'});
+  const verifyThemeControl=async()=>{
+   const box=await toggle.boundingBox();
+   const icon=await page.locator('.theme-icon').boundingBox();
+   assert.ok(box&&box.width>=44&&box.height>=44,'Theme toggle is visible and touch-sized');
+   assert.ok(icon&&icon.width>=12&&icon.height>=12,'Theme icon is visible');
+   const langs=await page.locator('.lang-switch').boundingBox();
+   assert.ok(langs&&Math.abs(langs.y+langs.height/2-box.y-box.height/2)<1,'Theme toggle aligns with language switch');
+  };
+  await verifyThemeControl();
   assert.equal(await toggle.getAttribute('aria-pressed'),'false');
   await page.emulateMedia({colorScheme:'dark'});
   await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
@@ -52,6 +61,7 @@ try{
   assert.equal(check.violations.length,0,'Axe violations');assert.equal(check.incomplete.length,0,'Axe incomplete findings');
   for(const width of [320,390,768,1160,1440]){
    await page.setViewportSize({width,height:900});
+   await verifyThemeControl();
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
    assert.equal(overflow,false,'Horizontal overflow '+lang+' '+width);
    const layout=await page.evaluate(()=>{

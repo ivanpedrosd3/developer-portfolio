@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {base,site,copy,links,languages} from '../src/content.js';
 test('both languages cover the same published projects and contact channels',()=>{
  assert.deepEqual(languages,['en','pt']);assert.equal(copy.en.projects.length,4);
@@ -23,9 +24,10 @@ test('two complete static documents include localized SEO, anchors and project l
  for(const url of Object.values(links))assert.ok(html.includes(url));
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
  assert.doesNotMatch(html,/<form\b|<iframe\b/);
- assert.deepEqual([...html.matchAll(/<script\b[^>]*>/g)].map(m=>m[0]),['<script src="'+base+'theme.js">']);
+ const assetUrl=filename=>base+filename+'?v='+createHash('sha256').update(readFileSync('dist/'+filename)).digest('hex').slice(0,12);
+ assert.deepEqual([...html.matchAll(/<script\b[^>]*>/g)].map(m=>m[0]),['<script src="'+assetUrl('theme.js')+'">']);
  assert.ok(html.includes('class="theme-toggle"'));
- assert.ok(html.includes('href="'+base+'styles.css"'));
+ assert.ok(html.includes('href="'+assetUrl('styles.css')+'"'));
  }
  assert.ok(existsSync('dist/theme.js'));assert.ok(existsSync('dist/.nojekyll'));assert.ok(existsSync('dist/styles.css'));assert.ok(existsSync('dist/licenses/react-family.txt'));
  const map=readFileSync('dist/sitemap.xml','utf8');assert.ok(map.includes(site+'pt/'));
