@@ -1,0 +1,27 @@
+{
+  "name": "developer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "build": "vite build --ssr src/render.jsx --outDir .build && node scripts/build.js",
+    "preview": "vite preview --host 127.0.0.1 --port 3003 --strictPort",
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint .",
+    "test:browser": "node qa/browser.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "vite": "8.4.4",
+    "eslint": "10.17.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.0"
+  }
+}

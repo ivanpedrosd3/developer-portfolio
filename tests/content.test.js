@@ -1,0 +1,33 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {base,site,copy,links,languages} from '../src/content.js';
+test('both languages cover the same published projects and contact channels',()=>{
+ assert.deepEqual(languages,['en','pt']);assert.equal(copy.en.projects.length,3);
+ for(const lang of languages){
+ const c=copy[lang];assert.deepEqual(c.projects.map(p=>p.key),['whatsapp','pix','admin']);assert.deepEqual(c.projects.map(p=>p.url),[links.whatsapp,links.pix,links.admin]);assert.equal(c.services.length,4);assert.equal(c.nav.length,4);assert.equal(c.skills.length,6);
+ for(const p of c.projects){assert.ok(p.description.length>50);assert.ok(p.proof.length>10);}
+ }
+ assert.equal(copy.en.otherHref,base+'pt/');assert.equal(copy.pt.otherHref,base);
+});
+test('all destinations are explicit trusted HTTPS public links',()=>{
+ for(const uri of Object.values(links)){const url=new URL(uri);assert.equal(url.protocol,'https:');assert.ok(['github.com','www.linkedin.com'].includes(url.hostname));}
+});
+test('two complete static documents include localized SEO, anchors and project links',()=>{
+ for(const lang of languages){
+ const path=lang==='en'?'dist/index.html':'dist/pt/index.html';
+ const html=readFileSync(path,'utf8'),c=copy[lang];
+ assert.match(html,/^<!doctype html>/);assert.ok(html.includes('<html lang="'+c.locale+'"'));
+ assert.ok(html.includes('rel="canonical" href="'+(lang==='en'?site:site+'pt/')+'"'));
+ for(const section of ['projects','services','about','contact']){assert.ok(html.includes('id="'+section+'"'));assert.ok(html.includes('href="#'+section+'"'));}
+ for(const url of Object.values(links))assert.ok(html.includes(url));
+ assert.equal((html.match(/<h1\b/g)||[]).length,1);
+ assert.doesNotMatch(html,/<script\b|<form\b|<iframe\b/);
+ assert.ok(html.includes('href="'+base+'styles.css"'));
+ }
+ assert.ok(existsSync('dist/.nojekyll'));assert.ok(existsSync('dist/styles.css'));assert.ok(existsSync('dist/licenses/react-family.txt'));
+ const map=readFileSync('dist/sitemap.xml','utf8');assert.ok(map.includes(site+'pt/'));
+});
+test('no local demo URL or unfinished project advertised as a live service',()=>{
+ for(const lang of languages){const html=readFileSync(lang==='en'?'dist/index.html':'dist/pt/index.html','utf8');assert.doesNotMatch(html,/localhost|127\.0\.0\.1|license-plate-recognition-demo/);assert.ok(html.includes(copy[lang].illustrative));}
+});
