@@ -31,7 +31,18 @@ try{
   for(const width of [320,390,768,1160,1440]){
    await page.setViewportSize({width,height:900});
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
-   assert.equal(overflow,false,'Horizontal overflow '+lang+' '+width);console.log('PASS: '+lang+' reflow '+width);
+   assert.equal(overflow,false,'Horizontal overflow '+lang+' '+width);
+   const layout=await page.evaluate(()=>{
+    const bounds=selector=>document.querySelector(selector).getBoundingClientRect();
+    const scene=bounds('.lpr-scene'),photo=bounds('.lpr-photo'),result=bounds('.lpr-result'),cover=bounds('.project-art.lpr'),admin=bounds('.project-art.admin');
+    const contained=(inner,outer)=>inner.left>=outer.left-1&&inner.right<=outer.right+1&&inner.top>=outer.top-1&&inner.bottom<=outer.bottom+1;
+    return {photoContained:contained(photo,scene)&&contained(photo,cover),resultContained:contained(result,cover),separated:photo.right<=result.left+1||photo.bottom<=result.top+1,photoHeight:photo.height,coverHeight:cover.height,coverHeightDifference:Math.abs(cover.height-admin.height),aspectRatio:photo.width/photo.height};
+   });
+   assert.ok(layout.photoContained&&layout.resultContained&&layout.separated,'Plate card art exceeds its allocated grid or overlaps '+lang+' '+width);
+   assert.ok(layout.photoHeight>0&&layout.photoHeight<=185,'Plate photograph height '+lang+' '+width);
+   assert.ok(Math.abs(layout.aspectRatio-639/478)<.025,'Plate photograph distorted '+lang+' '+width);
+   if(width>680){assert.ok(layout.coverHeightDifference<1,'Adjacent covers are misaligned '+lang+' '+width);assert.ok(layout.coverHeight<320,'Desktop cover unexpectedly tall '+lang+' '+width);}
+   console.log('PASS: '+lang+' reflow and plate photo geometry '+width);
    if([390,1440].includes(width))await page.screenshot({path:'artifacts/'+lang+'-'+width+'.png',fullPage:true});
   }
   await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
