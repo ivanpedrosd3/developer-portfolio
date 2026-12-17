@@ -8,10 +8,11 @@ const axeSource=await readFile(new URL('../node_modules/axe-core/axe.min.js',imp
 const browser=await chromium.launch({headless:true});
 await mkdir('artifacts',{recursive:true});
 try{
- const context=await browser.newContext({viewport:{width:1440,height:1050},javaScriptEnabled:true});
+ const context=await browser.newContext({viewport:{width:1440,height:1050},javaScriptEnabled:true,colorScheme:'light'});
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  for(const lang of ['en','pt']){
   const route=base+(lang==='pt'?'pt/':'');
+  await page.setViewportSize({width:1440,height:1050});
   const response=await page.goto(origin+route);assert.equal(response.status(),200);
   assert.equal(await page.locator('html').getAttribute('lang'),lang==='en'?'en':'pt-BR');
   assert.equal(await page.locator('h1').count(),1);
@@ -24,9 +25,30 @@ try{
   await photo.evaluate(img=>img.decode());
   assert.equal(await photo.evaluate(img=>img.naturalWidth),639);
   assert.equal(await page.locator('.lpr-result strong').textContent(),'RIO2A19');
+  const toggle=page.locator('.theme-toggle');
+  await toggle.waitFor({state:'visible'});
+  assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+  await page.emulateMedia({colorScheme:'dark'});
+  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  await toggle.focus();
+  await page.keyboard.press('Space');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+  await toggle.click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  await page.reload();
+  assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor),'rgb(16, 27, 25)');
+  await page.goto(origin+base+(lang==='pt'?'':'pt/'));
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark','Theme persists across languages');
+  await page.goto(origin+route);
+  for(const theme of ['dark','light']){
+  if(await page.locator('html').getAttribute('data-theme')!==theme) await toggle.click();
+  await photo.scrollIntoViewIfNeeded();
+  await photo.evaluate(img=>img.decode());
   await page.evaluate(axeSource);
   const check=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
-  console.log('AXE '+lang+' '+JSON.stringify({violations:check.violations.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)})),incomplete:check.incomplete.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)})),passes:check.passes.length}));
+  console.log('AXE '+lang+' '+theme+' '+JSON.stringify({violations:check.violations.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)})),incomplete:check.incomplete.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)})),passes:check.passes.length}));
   assert.equal(check.violations.length,0,'Axe violations');assert.equal(check.incomplete.length,0,'Axe incomplete findings');
   for(const width of [320,390,768,1160,1440]){
    await page.setViewportSize({width,height:900});
@@ -43,7 +65,8 @@ try{
    assert.ok(Math.abs(layout.aspectRatio-639/478)<.025,'Plate photograph distorted '+lang+' '+width);
    if(width>680){assert.ok(layout.coverHeightDifference<1,'Adjacent covers are misaligned '+lang+' '+width);assert.ok(layout.coverHeight<320,'Desktop cover unexpectedly tall '+lang+' '+width);}
    console.log('PASS: '+lang+' reflow and plate photo geometry '+width);
-   if([390,1440].includes(width))await page.screenshot({path:'artifacts/'+lang+'-'+width+'.png',fullPage:true});
+   if([390,1440].includes(width))await page.screenshot({path:'artifacts/'+lang+'-'+theme+'-'+width+'.png',fullPage:true});
+  }
   }
   await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false,'200% text resize');
@@ -54,6 +77,14 @@ try{
   await page.locator('nav a[href="#projects"]').click();assert.equal(new URL(page.url()).hash,'#projects');
   await page.locator('.lang-switch a[lang="'+(lang==='en'?'pt-BR':'en')+'"]').click();assert.equal(await page.locator('html').getAttribute('lang'),lang==='en'?'pt-BR':'en');
   console.log('PASS: '+lang+' language, links, keyboard skip, text resize and spacing');
+  await page.evaluate(()=>window.localStorage.removeItem('developer-portfolio-theme'));
+  await page.emulateMedia({colorScheme:'light'});
  }
+ const noScript=await browser.newContext({javaScriptEnabled:false,colorScheme:'dark',viewport:{width:390,height:900}});
+ const noScriptPage=await noScript.newPage();
+ await noScriptPage.goto(origin+base+'pt/');
+ assert.equal(await noScriptPage.locator('.theme-toggle').isVisible(),false);
+ assert.equal(await noScriptPage.locator('html').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(16, 27, 25)');
+ await noScript.close();
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}

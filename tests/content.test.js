@@ -22,10 +22,12 @@ test('two complete static documents include localized SEO, anchors and project l
  for(const section of ['projects','services','about','contact']){assert.ok(html.includes('id="'+section+'"'));assert.ok(html.includes('href="#'+section+'"'));}
  for(const url of Object.values(links))assert.ok(html.includes(url));
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
- assert.doesNotMatch(html,/<script\b|<form\b|<iframe\b/);
+ assert.doesNotMatch(html,/<form\b|<iframe\b/);
+ assert.deepEqual([...html.matchAll(/<script\b[^>]*>/g)].map(m=>m[0]),['<script src="'+base+'theme.js">']);
+ assert.ok(html.includes('class="theme-toggle"'));
  assert.ok(html.includes('href="'+base+'styles.css"'));
  }
- assert.ok(existsSync('dist/.nojekyll'));assert.ok(existsSync('dist/styles.css'));assert.ok(existsSync('dist/licenses/react-family.txt'));
+ assert.ok(existsSync('dist/theme.js'));assert.ok(existsSync('dist/.nojekyll'));assert.ok(existsSync('dist/styles.css'));assert.ok(existsSync('dist/licenses/react-family.txt'));
  const map=readFileSync('dist/sitemap.xml','utf8');assert.ok(map.includes(site+'pt/'));
 });
 test('no local demo URL or unfinished project advertised as a live service',()=>{
