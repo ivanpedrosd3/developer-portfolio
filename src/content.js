@@ -5,13 +5,15 @@ export const links = Object.freeze({
   linkedin: 'https://www.linkedin.com/in/ivanpedro/',
   whatsapp: 'https://github.com/ivanpedrosd3/whatsapp-cloud-api-demo',
   pix: 'https://github.com/ivanpedrosd3/pix-payment-demo',
-  admin: 'https://github.com/ivanpedrosd3/fullstack-admin-dashboard'
+  admin: 'https://github.com/ivanpedrosd3/fullstack-admin-dashboard',
+  lpr: 'https://github.com/ivanpedrosd3/plate-recognition-demo'
 });
 export const languages = ['en', 'pt'];
 const tech = {
   whatsapp: ['Node.js', 'REST APIs', 'Webhooks', 'Docker'],
   pix: ['React', 'Node.js', 'MySQL', 'Docker'],
-  admin: ['React', 'Express', 'MySQL', 'Playwright']
+  admin: ['React', 'Express', 'MySQL', 'Playwright'],
+  lpr: ['Flutter', 'Dart', 'Computer vision', 'OCR']
 };
 export const copy = {
   en: {
@@ -31,7 +33,8 @@ export const copy = {
     projects: [
       {key:'whatsapp',name:'WhatsApp Cloud API',description:'Mock-first messaging service designed around reliable delivery workflows. Explores authenticated webhooks, event deduplication and asynchronous processing.',proof:'Simulated provider · delivery states & tests',stack:tech.whatsapp,url:links.whatsapp},
       {key:'pix',name:'Pix payment integration',description:'A simulated checkout with payment creation, signed events, idempotency and reconciliation. No real money is transferred.',proof:'Non-payable demo code · isolated mock',stack:tech.pix,url:links.pix},
-      {key:'admin',name:'Full Stack admin dashboard',description:'Customer and order operations with role-scoped data, session authentication, transactional audit and optimistic concurrency.',proof:'Fictional records · verified UI and API flows',stack:tech.admin,url:links.admin}
+      {key:'admin',name:'Full Stack admin dashboard',description:'Customer and order operations with role-scoped data, session authentication, transactional audit and optimistic concurrency.',proof:'Fictional records · verified UI and API flows',stack:tech.admin,url:links.admin},
+      {key:'lpr',name:'Plate recognition lab',description:'On-device detection and character recognition on synthetic grayscale images, with region overlays, template matching and rejection of uncertain readings.',proof:'Synthetic fixtures · pixel OCR, not YOLO',stack:tech.lpr,url:links.lpr}
     ],
     servicesTitle:'How I can help', servicesIntro:'Focused implementation for teams that need reliable delivery and practical solutions.',
     services:[
@@ -64,7 +67,8 @@ export const copy = {
     projects:[
       {key:'whatsapp',name:'WhatsApp Cloud API',description:'Serviço de mensagens com provedor simulado, focado em confiabilidade. Demonstra webhooks autenticados, deduplicação de eventos e processamento assíncrono.',proof:'Provedor simulado · estados e testes',stack:tech.whatsapp,url:links.whatsapp},
       {key:'pix',name:'Integração de pagamentos Pix',description:'Checkout simulado com criação de pagamentos, eventos assinados, idempotência e conciliação. Não há transferência de dinheiro real.',proof:'Código fictício não pagável · mock isolado',stack:tech.pix,url:links.pix},
-      {key:'admin',name:'Painel administrativo Full Stack',description:'Gestão de clientes e pedidos com isolamento por perfil, autenticação por sessão, auditoria transacional e concorrência otimista.',proof:'Registros fictícios · fluxos de UI e API validados',stack:tech.admin,url:links.admin}
+      {key:'admin',name:'Painel administrativo Full Stack',description:'Gestão de clientes e pedidos com isolamento por perfil, autenticação por sessão, auditoria transacional e concorrência otimista.',proof:'Registros fictícios · fluxos de UI e API validados',stack:tech.admin,url:links.admin},
+      {key:'lpr',name:'Reconhecimento de placas',description:'Detecção e reconhecimento de caracteres em imagens sintéticas, com processamento local, marcação de regiões, comparação de padrões e rejeição de leituras incertas.',proof:'Imagens fictícias · OCR por pixels, sem YOLO',stack:tech.lpr,url:links.lpr}
     ],
     servicesTitle:'Como posso ajudar', servicesIntro:'Implementação focada para equipes que precisam de soluções práticas e entregas confiáveis.',
     services:[
