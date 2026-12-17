@@ -1,0 +1,4 @@
+fiat-plate.jpg is a user-supplied photograph selected by the portfolio owner for
+display on this website. It is not part of the MIT license grant for source
+code. Original image copyright remains with its respective owner. No broader
+redistribution license is asserted. Ancillary JPEG metadata was removed.

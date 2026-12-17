@@ -31,3 +31,14 @@ test('two complete static documents include localized SEO, anchors and project l
 test('no local demo URL or unfinished project advertised as a live service',()=>{
  for(const lang of languages){const html=readFileSync(lang==='en'?'dist/index.html':'dist/pt/index.html','utf8');assert.doesNotMatch(html,/localhost|127\.0\.0\.1|license-plate-recognition-demo/);assert.ok(html.includes(copy[lang].illustrative));}
 });
+
+test('real Fiat photograph and matching plate appear in both locales',()=>{
+ for(const lang of languages){
+  const html=readFileSync(lang==='en'?'dist/index.html':'dist/pt/index.html','utf8');
+  assert.ok(html.includes(base+'images/fiat-plate.jpg'));
+  assert.ok(html.includes('RIO2A19'));
+  assert.doesNotMatch(html,/TST1A34|lpr-car|lpr-bumper/);
+ }
+ const photo=readFileSync('dist/images/fiat-plate.jpg');
+ assert.equal(photo.readUInt16BE(0),0xffd8);
+});

@@ -19,6 +19,11 @@ try{
   assert.deepEqual(await page.locator('.project-link').evaluateAll(elements=>elements.map(e=>e.href)),[links.whatsapp,links.pix,links.admin,links.lpr]);
   assert.equal(await page.locator('.demo-link').count(),1);
   assert.equal(await page.locator('.demo-link').getAttribute('href'),links.lprDemo);
+  const photo=page.locator('.lpr-photo');
+  await photo.scrollIntoViewIfNeeded();
+  await photo.evaluate(img=>img.decode());
+  assert.equal(await photo.evaluate(img=>img.naturalWidth),639);
+  assert.equal(await page.locator('.lpr-result strong').textContent(),'RIO2A19');
   await page.evaluate(axeSource);
   const check=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
   console.log('AXE '+lang+' '+JSON.stringify({violations:check.violations.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)})),incomplete:check.incomplete.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)})),passes:check.passes.length}));
