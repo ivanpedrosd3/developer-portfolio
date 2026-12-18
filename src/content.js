@@ -3,6 +3,8 @@ export const site = 'https://ivanpedrosd3.github.io' + base;
 export const links = Object.freeze({
   github: 'https://github.com/ivanpedrosd3',
   linkedin: 'https://www.linkedin.com/in/ivanpedro/',
+  contactEmail: 'mailto:ivanpedrosd3@gmail.com',
+  contactWhatsApp: 'https://wa.me/5575988377031',
   whatsapp: 'https://github.com/ivanpedrosd3/whatsapp-cloud-api-demo',
   pix: 'https://github.com/ivanpedrosd3/pix-payment-demo',
   admin: 'https://github.com/ivanpedrosd3/fullstack-admin-dashboard',
@@ -49,7 +51,7 @@ export const copy = {
     experienceLabel:'Professional experience', experience:'Since February 2024',
     skillsTitle:'Technical focus', skills:[['Backend','Node.js · JavaScript · REST APIs · RabbitMQ'],['Frontend & mobile','React · Flutter · Dart · Android · iOS'],['Data','MySQL · MongoDB'],['Infrastructure','Docker · Linux · VPS · PM2'],['Integrations','WhatsApp Cloud API · Pix · Webhooks'],['Computer vision','YOLO · OCR']],
     contactTitle:'Have a project in mind?', contactText:'Tell me about your requirements. I’m open to freelance engagements and technical partnerships with software houses in Brazil and internationally.',
-    linkedin:'Message me on LinkedIn', github:'Explore my GitHub', footer:'Original portfolio · Demonstrations use fictional data.'
+    contactEmail:'Send an email', contactWhatsApp:'Chat on WhatsApp', linkedin:'Message me on LinkedIn', github:'Explore my GitHub', footer:'Original portfolio · Demonstrations use fictional data.'
   },
   pt: {
     locale:'pt-BR', language:'Português', other:'English', otherHref:base, self:base+'pt/',
@@ -83,6 +85,6 @@ export const copy = {
     experienceLabel:'Experiência profissional', experience:'Desde fevereiro de 2024',
     skillsTitle:'Competências técnicas', skills:[['Backend','Node.js · JavaScript · REST APIs · RabbitMQ'],['Frontend e mobile','React · Flutter · Dart · Android · iOS'],['Dados','MySQL · MongoDB'],['Infraestrutura','Docker · Linux · VPS · PM2'],['Integrações','WhatsApp Cloud API · Pix · Webhooks'],['Visão computacional','YOLO · OCR']],
     contactTitle:'Tem um projeto em mente?', contactText:'Conte-me sobre seus requisitos. Estou disponível para projetos freelance e parcerias técnicas com software houses no Brasil e no exterior.',
-    linkedin:'Falar comigo no LinkedIn', github:'Conhecer meu GitHub', footer:'Portfólio autoral · Demonstrações utilizam dados fictícios.'
+    contactEmail:'Enviar e-mail', contactWhatsApp:'Falar no WhatsApp', linkedin:'Falar comigo no LinkedIn', github:'Conhecer meu GitHub', footer:'Portfólio autoral · Demonstrações utilizam dados fictícios.'
   }
 };

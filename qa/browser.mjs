@@ -17,6 +17,7 @@ try{
   assert.equal(await page.locator('html').getAttribute('lang'),lang==='en'?'en':'pt-BR');
   assert.equal(await page.locator('h1').count(),1);
   assert.equal(await page.locator('.project-card').count(),4);
+  assert.deepEqual(await page.locator('.contact-actions a').evaluateAll(elements=>elements.map(e=>e.getAttribute('href'))),[links.contactWhatsApp,links.contactEmail,links.linkedin,links.github]);
   assert.deepEqual(await page.locator('.project-link').evaluateAll(elements=>elements.map(e=>e.href)),[links.whatsapp,links.pix,links.admin,links.lpr]);
   assert.equal(await page.locator('.demo-link').count(),1);
   assert.equal(await page.locator('.demo-link').getAttribute('href'),links.lprDemo);

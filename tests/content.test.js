@@ -11,8 +11,9 @@ test('both languages cover the same published projects and contact channels',()=
  }
  assert.equal(copy.en.otherHref,base+'pt/');assert.equal(copy.pt.otherHref,base);
 });
-test('all destinations are explicit trusted HTTPS public links',()=>{
- for(const uri of Object.values(links)){const url=new URL(uri);assert.equal(url.protocol,'https:');assert.ok(['github.com','www.linkedin.com','ivanpedrosd3.github.io'].includes(url.hostname));}
+test('all destinations are explicit trusted public contact and HTTPS links',()=>{
+ for(const [key,uri] of Object.entries(links)){const url=new URL(uri);if(key==='contactEmail'){assert.equal(uri,'mailto:ivanpedrosd3@gmail.com');continue;}assert.equal(url.protocol,'https:');assert.ok(['github.com','www.linkedin.com','ivanpedrosd3.github.io','wa.me'].includes(url.hostname));}
+ assert.equal(links.contactWhatsApp,'https://wa.me/5575988377031');
 });
 test('two complete static documents include localized SEO, anchors and project links',()=>{
  for(const lang of languages){
@@ -27,6 +28,7 @@ test('two complete static documents include localized SEO, anchors and project l
  const assetUrl=filename=>base+filename+'?v='+createHash('sha256').update(readFileSync('dist/'+filename)).digest('hex').slice(0,12);
  assert.deepEqual([...html.matchAll(/<script\b[^>]*>/g)].map(m=>m[0]),['<script src="'+assetUrl('theme.js')+'">']);
  assert.ok(html.includes('class="theme-toggle"'));
+ assert.ok(html.includes(c.contactEmail));assert.ok(html.includes(c.contactWhatsApp));
  assert.ok(html.includes('href="'+assetUrl('styles.css')+'"'));
  }
  assert.ok(existsSync('dist/theme.js'));assert.ok(existsSync('dist/.nojekyll'));assert.ok(existsSync('dist/styles.css'));assert.ok(existsSync('dist/licenses/react-family.txt'));

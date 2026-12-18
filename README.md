@@ -9,7 +9,7 @@ The project covers use-case based software development, API integrations, automa
 
 ## Technical design
 
-React renders both locales into static HTML at build time. Vite bundles the build-time renderer; the published pages ship only a small, self-hosted theme switch script. Native links support language switching, navigation and contact. CSS uses responsive layouts and system fonts, with a light/dark theme that follows the system preference until manually changed. The selection is stored locally on the device. No tracking, third-party scripts, database, forms or cookies.
+React renders both locales into static HTML at build time. Vite bundles the build-time renderer; the published pages ship only a small, self-hosted theme switch script. Native links support language switching, navigation and direct contact by email, WhatsApp, LinkedIn and GitHub; the site does not collect messages. CSS uses responsive layouts and system fonts, with a light/dark theme that follows the system preference until manually changed. The selection is stored locally on the device. No tracking, third-party scripts, database, forms or cookies.
 
 ## Local development
 
