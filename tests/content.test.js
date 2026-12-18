@@ -48,3 +48,19 @@ test('real Fiat photograph and matching plate appear in both locales',()=>{
  const photo=readFileSync('dist/images/fiat-plate.jpg');
  assert.equal(photo.readUInt16BE(0),0xffd8);
 });
+
+test('social shares use a dedicated portfolio cover instead of a project photo',()=>{
+ const cover=site+'images/portfolio-social-v1.png';
+ for(const lang of languages){
+  const html=readFileSync(lang==='en'?'dist/index.html':'dist/pt/index.html','utf8');
+  assert.ok(html.includes('<meta property="og:image" content="'+cover+'"/>'));
+  assert.ok(html.includes('<meta property="og:image:width" content="1200"/>'));
+  assert.ok(html.includes('<meta property="og:image:height" content="630"/>'));
+  assert.ok(html.includes('<meta name="twitter:image" content="'+cover+'"/>'));
+  assert.doesNotMatch(html,/<meta[^>]*(?:og:image|twitter:image)[^>]*fiat-plate/);
+ }
+ const png=readFileSync('dist/images/portfolio-social-v1.png');
+ assert.equal(png.subarray(1,4).toString(),'PNG');
+ assert.equal(png.readUInt32BE(16),1200);
+ assert.equal(png.readUInt32BE(20),630);
+});
