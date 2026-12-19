@@ -16,11 +16,12 @@ try{
   const response=await page.goto(origin+route);assert.equal(response.status(),200);
   assert.equal(await page.locator('html').getAttribute('lang'),lang==='en'?'en':'pt-BR');
   assert.equal(await page.locator('h1').count(),1);
-  assert.equal(await page.locator('.project-card').count(),4);
+  assert.equal(await page.locator('.project-card').count(),7);
   assert.deepEqual(await page.locator('.contact-actions a').evaluateAll(elements=>elements.map(e=>e.getAttribute('href'))),[links.contactWhatsApp,links.contactEmail,links.linkedin,links.github]);
-  assert.deepEqual(await page.locator('.project-link').evaluateAll(elements=>elements.map(e=>e.href)),[links.whatsapp,links.pix,links.admin,links.lpr]);
+  assert.deepEqual(await page.locator('.project-link').evaluateAll(elements=>elements.map(e=>e.href)),[links.whatsapp,links.pix,links.admin,links.lpr,links.n8n,links.marketplace,links.agent]);
   assert.equal(await page.locator('.demo-link').count(),1);
   assert.equal(await page.locator('.demo-link').getAttribute('href'),links.lprDemo);
+  const screenshots=page.locator('.real-preview img');assert.equal(await screenshots.count(),3);for(const shot of await screenshots.all()){await shot.scrollIntoViewIfNeeded();await shot.evaluate(img=>img.decode());assert.ok(await shot.evaluate(img=>img.naturalWidth>0&&img.getBoundingClientRect().height<=180));}
   const photo=page.locator('.lpr-photo');
   await photo.scrollIntoViewIfNeeded();
   await photo.evaluate(img=>img.decode());

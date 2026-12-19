@@ -77,3 +77,5 @@
 
 /* Keep the direct contact channels prominent without growing the desktop card vertically. */
 @media(min-width:961px){.contact-actions{grid-template-columns:repeat(2,minmax(0,1fr));flex:0 1 48%;min-width:0}.contact-actions .button{min-width:0}}
+
+.real-preview{height:178px;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#f3f4ef}.real-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}

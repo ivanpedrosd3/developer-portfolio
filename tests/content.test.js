@@ -4,9 +4,9 @@ import {readFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {base,site,copy,links,languages} from '../src/content.js';
 test('both languages cover the same published projects and contact channels',()=>{
- assert.deepEqual(languages,['en','pt']);assert.equal(copy.en.projects.length,4);
+ assert.deepEqual(languages,['en','pt']);assert.equal(copy.en.projects.length,7);
  for(const lang of languages){
- const c=copy[lang];assert.deepEqual(c.projects.map(p=>p.key),['whatsapp','pix','admin','lpr']);assert.deepEqual(c.projects.map(p=>p.url),[links.whatsapp,links.pix,links.admin,links.lpr]);assert.equal(c.projects.find(p=>p.key==='lpr').demoUrl,links.lprDemo);assert.equal(c.services.length,4);assert.equal(c.nav.length,4);assert.equal(c.skills.length,6);assert.ok(c.skills.some(([,technologies])=>technologies.includes("Android · iOS")));
+ const c=copy[lang];assert.deepEqual(c.projects.map(p=>p.key),['whatsapp','pix','admin','lpr','n8n','marketplace','agent']);assert.deepEqual(c.projects.map(p=>p.url),[links.whatsapp,links.pix,links.admin,links.lpr,links.n8n,links.marketplace,links.agent]);assert.equal(c.projects.find(p=>p.key==='lpr').demoUrl,links.lprDemo);assert.equal(c.services.length,4);assert.equal(c.nav.length,4);assert.equal(c.skills.length,6);assert.ok(c.skills.some(([,technologies])=>technologies.includes("Android · iOS")));
  for(const p of c.projects){assert.ok(p.description.length>50);assert.ok(p.proof.length>10);}
  }
  assert.equal(copy.en.otherHref,base+'pt/');assert.equal(copy.pt.otherHref,base);
@@ -64,3 +64,5 @@ test('social shares use a dedicated portfolio cover instead of a project photo',
  assert.equal(png.readUInt32BE(16),1200);
  assert.equal(png.readUInt32BE(20),630);
 });
+
+test("real screenshots for the new local projects",()=>{for(const name of ["n8n","marketplace","agent"]){const file="images/"+name+"-dashboard.png";assert.ok(existsSync("dist/"+file));for(const lang of languages)assert.ok(readFileSync(lang==="en"?"dist/index.html":"dist/pt/index.html","utf8").includes(base+file));}});
