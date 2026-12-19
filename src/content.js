@@ -58,7 +58,16 @@ export const copy = {
     aboutTitle:'Engineering for maintainability', aboutText:'I’m Ivan Pedro, a Full Stack Developer and IT Coordinator working professionally since February 2024. My background spans development, system integration, production deployments and troubleshooting. I care about understandable code, safe data handling and reproducible delivery.',
     educationLabel:'Education', education:'Systems Analysis and Development · UniCesumar', educationNote:'Coursework completed',
     experienceLabel:'Professional experience', experience:'Since February 2024',
-    skillsTitle:'Technical focus', skills:[['Backend','Node.js · JavaScript · TypeScript · REST APIs · RabbitMQ'],['Frontend & mobile','React · Flutter · Dart · Android · iOS'],['Data','MySQL · MongoDB'],['Infrastructure','n8n · Docker · Linux · VPS · PM2'],['Integrations','WhatsApp Cloud API · Pix · Webhooks'],['Computer vision','YOLO · OCR']],
+    skillsTitle:'Technical focus', skills:[
+      ['Backend','Node.js · Express.js · JavaScript · TypeScript · REST APIs'],
+      ['Web & Mobile','React · HTML · CSS · Flutter · Dart · Android · iOS'],
+      ['Databases','MySQL · MongoDB · SQL'],
+      ['Integrations','WhatsApp Cloud API · Pix · Webhooks · Payment Gateways · Payment Splitting'],
+      ['Automation & Messaging','n8n · RabbitMQ · Workflow Automation · Event-Driven Architecture'],
+      ['AI & Computer Vision','AI Agent Orchestration · Human-in-the-Loop · YOLO · OCR · License Plate Recognition'],
+      ['Infrastructure & DevOps','Linux · VPS · PM2 · Docker · Docker Compose · Git · GitHub Actions · CI/CD'],
+      ['Software Quality','Automated Testing · Integration Testing · Playwright · axe-core · Debugging']
+    ],
     contactTitle:'Have a project in mind?', contactText:'Tell me about your requirements. I’m open to freelance engagements and technical partnerships with software houses in Brazil and internationally.',
     contactEmail:'Send an email', contactWhatsApp:'Chat on WhatsApp', linkedin:'Message me on LinkedIn', github:'Explore my GitHub', footer:'Original portfolio · Demonstrations use fictional data.'
   },
@@ -95,7 +104,16 @@ export const copy = {
     aboutTitle:'Engenharia com foco em manutenção', aboutText:'Sou Ivan Pedro, Desenvolvedor Full Stack e Coordenador de TI, com atuação profissional desde fevereiro de 2024. Minha experiência abrange desenvolvimento, integração de sistemas, implantação em produção e resolução de problemas. Valorizo código compreensível, tratamento seguro de dados e entregas reproduzíveis.',
     educationLabel:'Formação', education:'Análise e Desenvolvimento de Sistemas · UniCesumar', educationNote:'Disciplinas concluídas',
     experienceLabel:'Experiência profissional', experience:'Desde fevereiro de 2024',
-    skillsTitle:'Competências técnicas', skills:[['Backend','Node.js · JavaScript · TypeScript · REST APIs · RabbitMQ'],['Frontend e mobile','React · Flutter · Dart · Android · iOS'],['Dados','MySQL · MongoDB'],['Infraestrutura','n8n · Docker · Linux · VPS · PM2'],['Integrações','WhatsApp Cloud API · Pix · Webhooks'],['Visão computacional','YOLO · OCR']],
+    skillsTitle:'Competências técnicas', skills:[
+      ['Backend','Node.js · Express.js · JavaScript · TypeScript · APIs REST'],
+      ['Web e mobile','React · HTML · CSS · Flutter · Dart · Android · iOS'],
+      ['Bancos de dados','MySQL · MongoDB · SQL'],
+      ['Integrações','WhatsApp Cloud API · Pix · Webhooks · Gateways de pagamento · Split de pagamentos'],
+      ['Automação e mensageria','n8n · RabbitMQ · Automação de workflows · Arquitetura orientada a eventos'],
+      ['IA e visão computacional','Orquestração de agentes de IA · Aprovação humana (HITL) · YOLO · OCR · Reconhecimento de placas'],
+      ['Infraestrutura e DevOps','Linux · VPS · PM2 · Docker · Docker Compose · Git · GitHub Actions · CI/CD'],
+      ['Qualidade de software','Testes automatizados · Testes de integração · Playwright · axe-core · Depuração']
+    ],
     contactTitle:'Tem um projeto em mente?', contactText:'Conte-me sobre seus requisitos. Estou disponível para projetos freelance e parcerias técnicas com software houses no Brasil e no exterior.',
     contactEmail:'Enviar e-mail', contactWhatsApp:'Falar no WhatsApp', linkedin:'Falar comigo no LinkedIn', github:'Conhecer meu GitHub', footer:'Portfólio autoral · Demonstrações utilizam dados fictícios.'
   }

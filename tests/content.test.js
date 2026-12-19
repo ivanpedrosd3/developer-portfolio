@@ -7,7 +7,7 @@ import {dashboardPreviews,previewCopy} from '../src/project-previews.js';
 test('both languages cover the same published projects and contact channels',()=>{
  assert.deepEqual(languages,['en','pt']);assert.equal(copy.en.projects.length,7);
  for(const lang of languages){
- const c=copy[lang];assert.deepEqual(c.projects.map(p=>p.key),['whatsapp','pix','admin','lpr','n8n','marketplace','agent']);assert.deepEqual(c.projects.map(p=>p.url),[links.whatsapp,links.pix,links.admin,links.lpr,links.n8n,links.marketplace,links.agent]);assert.equal(c.projects.find(p=>p.key==='lpr').demoUrl,links.lprDemo);assert.equal(c.services.length,4);assert.equal(c.nav.length,4);assert.equal(c.skills.length,6);assert.ok(c.skills.some(([,technologies])=>technologies.includes("Android · iOS")));
+ const c=copy[lang];assert.deepEqual(c.projects.map(p=>p.key),['whatsapp','pix','admin','lpr','n8n','marketplace','agent']);assert.deepEqual(c.projects.map(p=>p.url),[links.whatsapp,links.pix,links.admin,links.lpr,links.n8n,links.marketplace,links.agent]);assert.equal(c.projects.find(p=>p.key==='lpr').demoUrl,links.lprDemo);assert.equal(c.services.length,4);assert.equal(c.nav.length,4);assert.equal(c.skills.length,8);assert.ok(c.skills.some(([,technologies])=>technologies.includes("Android · iOS")));
  for(const p of c.projects){assert.ok(p.description.length>50);assert.ok(p.proof.length>10);}
  }
  assert.equal(copy.en.otherHref,base+'pt/');assert.equal(copy.pt.otherHref,base);
@@ -81,5 +81,17 @@ test('new dashboard previews render localized HTML and preserve original screens
    assert.ok(!cover.includes(other.title));
    assert.doesNotMatch(cover,/<img/);
   }
+ }
+});
+
+test('technical focus covers eight aligned skill groups in both locales',()=>{
+ assert.deepEqual(copy.en.skills.map(([name])=>name),['Backend','Web & Mobile','Databases','Integrations','Automation & Messaging','AI & Computer Vision','Infrastructure & DevOps','Software Quality']);
+ assert.deepEqual(copy.pt.skills.map(([name])=>name),['Backend','Web e mobile','Bancos de dados','Integrações','Automação e mensageria','IA e visão computacional','Infraestrutura e DevOps','Qualidade de software']);
+ for(const lang of languages){
+  const focus=copy[lang].skills.flat().join(' ');
+  for(const skill of ['Express.js','HTML','CSS','SQL','n8n','RabbitMQ','Playwright','axe-core','Docker Compose','GitHub Actions','CI/CD','VPS','PM2'])assert.ok(focus.includes(skill),lang+' missing '+skill);
+  const html=readFileSync(lang==='en'?'dist/index.html':'dist/pt/index.html','utf8');
+  const section=html.split('class="skills"')[1].split('</section>')[0];
+  assert.equal((section.match(/<dt>/g)||[]).length,8);
  }
 });

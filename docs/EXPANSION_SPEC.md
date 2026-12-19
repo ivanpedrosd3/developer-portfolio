@@ -3,3 +3,6 @@ Gate: all three new projects independently validated/released. Preserve the prio
 
 ## SDD — Localized dashboard covers
 The three new covers previously embedded English-only CI screenshots. Match the existing HTML illustration behavior: render a localized dashboard preview for each project from an explicit EN/PT dictionary, preserving the visual hierarchy, sample metrics, original assets and card geometry. Label previews honestly as illustrations; original screenshots remain in the project repositories. Translate headings, metric labels, status, actions and caption, without changing the actual project applications. Support light/dark, mobile and text resizing without clipping. Tests must verify locale-specific visible labels, same sample values, no overflow/overlap, aligned desktop cards, and language navigation. Existing four cards and social image unchanged.
+
+## SDD — Technical focus alignment
+Update the website's eight technical focus categories (EN/PT) and profile README (EN) to the same approved technology and capability list. Preserve the seven demonstrations, their mock scope, existing project cards, contacts, theme and layout. Verify both localized documents contain eight categories and the new skills, and retain the current responsive/accessibility browser gate.
