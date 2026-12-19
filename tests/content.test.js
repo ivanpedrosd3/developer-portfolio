@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {base,site,copy,links,languages} from '../src/content.js';
+import {dashboardPreviews,previewCopy} from '../src/project-previews.js';
 test('both languages cover the same published projects and contact channels',()=>{
  assert.deepEqual(languages,['en','pt']);assert.equal(copy.en.projects.length,7);
  for(const lang of languages){
@@ -65,4 +66,20 @@ test('social shares use a dedicated portfolio cover instead of a project photo',
  assert.equal(png.readUInt32BE(20),630);
 });
 
-test("real screenshots for the new local projects",()=>{for(const name of ["n8n","marketplace","agent"]){const file="images/"+name+"-dashboard.png";assert.ok(existsSync("dist/"+file));for(const lang of languages)assert.ok(readFileSync(lang==="en"?"dist/index.html":"dist/pt/index.html","utf8").includes(base+file));}});
+test('new dashboard previews render localized HTML and preserve original screenshot assets',()=>{
+ for(const [kind,locales] of Object.entries(dashboardPreviews)){
+  assert.ok(existsSync('dist/images/'+kind+'-dashboard.png'));
+  const numericValues=d=>d.metrics.map(([,v])=>v).filter(v=>typeof v==='number'||/^\d+$/.test(v));
+  assert.deepEqual(numericValues(locales.en),numericValues(locales.pt));
+  for(const lang of languages){
+   const html=readFileSync(lang==='en'?'dist/index.html':'dist/pt/index.html','utf8');
+   const cover=html.split('class="project-art localized-cover '+kind+'"')[1].split('class="project-body"')[0];
+   const local=locales[lang],other=locales[lang==='en'?'pt':'en'];
+   for(const label of [local.title,local.brand,local.category,local.description,...local.metrics.map(([name])=>name),...local.metrics.map(([,value])=>typeof value==='number'?new Intl.NumberFormat(lang==='pt'?'pt-BR':'en-US',{style:'currency',currency:'BRL'}).format(value):value),...local.sections,previewCopy[lang].badge,previewCopy[lang].caption,...(local.action?[local.action]:[])]){
+    assert.ok(cover.includes(label),kind+' '+lang+' missing '+label);
+   }
+   assert.ok(!cover.includes(other.title));
+   assert.doesNotMatch(cover,/<img/);
+  }
+ }
+});

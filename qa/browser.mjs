@@ -2,6 +2,7 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {readFile,mkdir} from 'node:fs/promises';
 import {base,links} from '../src/content.js';
+import {dashboardPreviews,previewCopy} from '../src/project-previews.js';
 assert.equal(process.env.GITHUB_ACTIONS,'true','Browser checks run in isolated GitHub Actions; do not open local Chrome without the shared lock.');
 const origin=process.env.QA_ORIGIN||'http://127.0.0.1:3003';
 const axeSource=await readFile(new URL('../node_modules/axe-core/axe.min.js',import.meta.url),'utf8');
@@ -21,7 +22,20 @@ try{
   assert.deepEqual(await page.locator('.project-link').evaluateAll(elements=>elements.map(e=>e.href)),[links.whatsapp,links.pix,links.admin,links.lpr,links.n8n,links.marketplace,links.agent]);
   assert.equal(await page.locator('.demo-link').count(),1);
   assert.equal(await page.locator('.demo-link').getAttribute('href'),links.lprDemo);
-  const screenshots=page.locator('.real-preview img');assert.equal(await screenshots.count(),3);for(const shot of await screenshots.all()){await shot.scrollIntoViewIfNeeded();await shot.evaluate(img=>img.decode());assert.ok(await shot.evaluate(img=>img.naturalWidth>0&&img.getBoundingClientRect().height<=180));}
+  const verifyPreviews=async(locale)=>{
+   assert.equal(await page.locator('.localized-cover').count(),3);
+   for(const [kind,locales] of Object.entries(dashboardPreviews)){
+    const cover=page.locator('.localized-cover.'+kind),d=locales[locale];
+    assert.equal(await cover.locator('.preview-title').textContent(),d.title);
+    assert.deepEqual(await cover.locator('.preview-metric span').allTextContents(),d.metrics.map(([label])=>label));
+    const currency=new Intl.NumberFormat(locale==='pt'?'pt-BR':'en-US',{style:'currency',currency:'BRL'});
+    assert.deepEqual(await cover.locator('.preview-metric strong').allTextContents(),d.metrics.map(([,value])=>typeof value==='number'?currency.format(value):value));
+    assert.equal(await cover.locator('.preview-badge').textContent(),previewCopy[locale].badge);
+    assert.equal(await cover.locator('.art-caption').textContent(),previewCopy[locale].caption);
+    assert.deepEqual(await cover.locator('.preview-sections>div').allTextContents(),d.sections);
+   }
+  };
+  await verifyPreviews(lang);
   const photo=page.locator('.lpr-photo');
   await photo.scrollIntoViewIfNeeded();
   await photo.evaluate(img=>img.decode());
@@ -79,6 +93,8 @@ try{
    assert.ok(layout.photoHeight>0&&layout.photoHeight<=185,'Plate photograph height '+lang+' '+width);
    assert.ok(Math.abs(layout.aspectRatio-639/478)<.025,'Plate photograph distorted '+lang+' '+width);
    if(width>680){assert.ok(layout.coverHeightDifference<1,'Adjacent covers are misaligned '+lang+' '+width);assert.ok(layout.coverHeight<320,'Desktop cover unexpectedly tall '+lang+' '+width);}
+   const previews=await page.locator('.localized-preview').evaluateAll(nodes=>nodes.map(el=>({fits:el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1,contained:[...el.querySelectorAll('.preview-metric,.preview-title,.preview-sections>div')].every(child=>{const r=child.getBoundingClientRect(),p=el.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1;})})));
+   assert.ok(previews.every(p=>p.fits&&p.contained),'Localized preview overflow '+lang+' '+width);
    console.log('PASS: '+lang+' reflow and plate photo geometry '+width);
    if([390,1440].includes(width))await page.screenshot({path:'artifacts/'+lang+'-'+theme+'-'+width+'.png',fullPage:true});
   }
@@ -91,6 +107,7 @@ try{
   await page.reload();await page.keyboard.press('Tab');assert.ok(await page.locator('.skip-link').evaluate(e=>e===document.activeElement),'Skip link not focused');await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement?.id),'content');
   await page.locator('nav a[href="#projects"]').click();assert.equal(new URL(page.url()).hash,'#projects');
   await page.locator('.lang-switch a[lang="'+(lang==='en'?'pt-BR':'en')+'"]').click();assert.equal(await page.locator('html').getAttribute('lang'),lang==='en'?'pt-BR':'en');
+  await verifyPreviews(lang==='en'?'pt':'en');
   console.log('PASS: '+lang+' language, links, keyboard skip, text resize and spacing');
   await page.evaluate(()=>window.localStorage.removeItem('developer-portfolio-theme'));
   await page.emulateMedia({colorScheme:'light'});
